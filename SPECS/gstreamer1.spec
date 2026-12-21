@@ -17,7 +17,7 @@
 
 Name:           gstreamer1
 Version:        1.26.7
-Release:        5%{?dist}.1
+Release:        5%{?dist}.2
 Summary:        GStreamer streaming media framework runtime
 
 License:        LGPL-2.1-or-later
@@ -34,6 +34,9 @@ Patch0:         0001-gst-inspect-add-mode-to-output-RPM-requires-format.patch
 # https://issues.redhat.com/browse/RHEL-304198
 # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/e3212c8a2c1e762182884d98d0c169adea69de13
 Patch1:         gstreamer1-1.26.7-CVE-2026-125704.patch
+# https://issues.redhat.com/browse/RHEL-324992
+# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/21c7c7bc3ae4849b02d5f8c9f0d217f0922f09eb
+Patch2:         gstreamer1-1.26.7-CVE-2026-145199.patch
 Source1:        gstreamer1.prov
 Source2:        gstreamer1.attr
 
@@ -98,6 +101,7 @@ GStreamer streaming media framework.
 %setup -q -n gstreamer-%{version}
 %patch -P 0 -p3 -b .rpm-provides
 %patch -P 1 -p1
+%patch -P 2 -p1
 
 %build
 %meson	\
@@ -213,6 +217,10 @@ install -m0644 -D %{SOURCE2} $RPM_BUILD_ROOT%{_rpmconfigdir}/fileattrs/gstreamer
 
 
 %changelog
+* Thu Dec 17 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-5.2
+- CVE-2026-145199 gstreamer1: gstreamer: uncontrolled recursion in caps/value and FLV AMF metadata parsing leading to stack exhaustion
+  Resolves: RHEL-324992
+
 * Tue Nov 10 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-5.1
 - CVE-2026-125704 gstreamer1: gstreamer: Use-after-free in GStreamer core buffer value deserialization
   Resolves: RHEL-304198
